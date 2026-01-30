@@ -2,19 +2,22 @@ import TextField from "@mui/material/TextField";
 import Stack from "@mui/material/Stack";
 import Autocomplete from "@mui/material/Autocomplete";
 import { Typography } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { filmsParams, fetchFilmsParams } from "./SearchSlice";
 
 
 const SearchForm = () => {
-    const topFilms: FilmParams[] = [];
+    const dispatch = useDispatch();
+    const topFilms: FilmParams[] = useSelector(filmsParams);
 
     const onChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        
+        dispatch(fetchFilmsParams(e.target.value));
     }
 
     return (
       <Stack
         direction="row"
-        alignItems={'center'}
+        alignItems={"center"}
         spacing={2}
         sx={{ width: "800px" }}
       >
@@ -27,7 +30,7 @@ const SearchForm = () => {
           options={topFilms.map((option) => option.name)}
           renderInput={(params) => (
             <TextField
-              onChange={}
+              onChange={onChangeInput}
               {...params}
               label="Search input"
               slotProps={{
