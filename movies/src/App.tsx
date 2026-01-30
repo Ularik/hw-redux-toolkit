@@ -1,10 +1,8 @@
 import { Route, Routes } from "react-router";
-import Home from "./containers/Home";
-import MovieDetail from "./containers/MovieDetail";
-
+import Home from "./containers/Home/Home";
+import MovieDetail from "./containers/MovieDetail/MovieDetail";
 
 const App = () => {
-
   return (
     <>
       <Routes>
@@ -14,6 +12,6 @@ const App = () => {
       </Routes>
     </>
   );
-}
+};
 
-export default App
+export default App;
